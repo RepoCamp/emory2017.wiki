@@ -63,6 +63,8 @@ First we're going to edit our failing test to make it pass. Right now it is tryi
 bundle exec rake ci
 ```
 
+**Note: you can see the outcome of this section in [the `add_metadata_1` branch on github](https://github.com/curationexperts/emory-camp/tree/add_metadata_1)
+
 **For discussion:**
 
 * Let's read through the feature spec together. What is it doing? 
