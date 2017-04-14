@@ -4,7 +4,7 @@ This guide assumes you are staring with a template generated instance of Hyrax. 
 
 1. [Generate a new work type](Generate-a-new-work-type)
 2. [Run a local test suite](#goals_run-a-local-test-suite)
-3. Add a metadata field to our work type
+3. [Add a metadata field to our work type](#goals_add-a-metadata-field-to-our-work-type)
 4. Be able to create a new object that uses our new metadata field
 
 ### Run a local test suite
