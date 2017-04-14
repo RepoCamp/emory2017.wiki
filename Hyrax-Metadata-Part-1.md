@@ -4,18 +4,10 @@ This guide assumes you are staring with a template generated instance of Hyrax. 
 
 Goals: 
 
-1. Generate a new work type
+1. [Generate a new work type](Generate-a-new-work-type)
 2. Run a local test suite
 3. Add a metadata field to our work type
 4. Be able to create a new object that uses our new metadata field
-
-### Generate a new work type
-
-To generate a new work type, we follow the instructions on the Hyrax github page. In this case, our work type will be Etd (an acronym that stands for "Electronic Theses and Dissertations). 
-
-`rails generate hyrax:work Etd`
-
-You can see the results in [the generate_etd_work branch on github](https://github.com/curationexperts/emory-camp/compare/generate_etd_work).
 
 ### Run a local test suite
 
