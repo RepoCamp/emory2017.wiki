@@ -1,6 +1,16 @@
 # Hyrax Metadata Part 1
-## Goal: Add a metadata field to our work type, and be able to create a new object that uses it
 
+Goals: 
+
+1. Generate a new work type
+2. Run a local test suite
+3. Add a metadata field to our work type
+4. Be able to create a new object that uses our new metadata field
+
+
+This guide assumes you have an instance of Hyrax 1.0.0 generated via the template. [Installation instructions are available on github.](https://github.com/projecthydra-labs/hyrax)
+
+### Generate a new work type
 
 9:00am Run your test suite - what tests are being run (provide RSpec setup) 
 TODO: Prep exact setup - provide ci rake task that will spin up fedora and solr
