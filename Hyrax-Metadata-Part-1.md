@@ -2,10 +2,11 @@ This guide assumes you are staring with a template generated instance of Hyrax. 
 
 ## Goals: 
 
-1. [Generate a new work type](#goals_generate-a-new-work-type)
-2. [Run a local test suite](#goals_run-a-local-test-suite)
-3. [Add a metadata field to our work type](#goals_add-a-metadata-field-to-our-work-type)
-4. Be able to create a new object that uses our new metadata field
+  * [Generate a new work type](#goals_generate-a-new-work-type)
+  * [Run a local test suite](#goals_run-a-local-test-suite)
+  * [Add a metadata field to our work type](#goals_add-a-metadata-field-to-our-work-type)
+    * [Write a feature spec for adding an ETD](#goals_add-a-metadata-field-to-our-work-type_write-a-feature-spec-for-adding-an-etd)
+  * Be able to create a new object that uses our new metadata field
 
 ### Generate a new work type
 
