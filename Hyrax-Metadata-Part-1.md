@@ -7,7 +7,7 @@ This guide assumes you are staring with a template generated instance of Hyrax. 
 3. [Add a metadata field to our work type](#goals_add-a-metadata-field-to-our-work-type)
 4. Be able to create a new object that uses our new metadata field
 
-## Generate a new work type
+### Generate a new work type
 
 To generate a new work type, we follow [the instructions on the Hyrax github page](https://github.com/projecthydra-labs/hyrax#generate-a-work-type). In this case, our work type will be Etd (an acronym that stands for "Electronic Theses and Dissertations). 
 
