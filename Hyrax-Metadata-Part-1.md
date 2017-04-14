@@ -1,8 +1,6 @@
-# Hyrax Metadata Part 1
-
 This guide assumes you are staring with a template generated instance of Hyrax. To create one, follow the [instructions on the Hyrax github page](https://github.com/projecthydra-labs/hyrax). Or, you can look at [one we created specifically for this guide](https://github.com/curationexperts/emory-camp/commit/0722dbd4fff2c8a0848aaa8d9cf57bb82fc5a740). 
 
-Goals: 
+## Goals: 
 
 1. [Generate a new work type](Generate-a-new-work-type)
 2. Run a local test suite
