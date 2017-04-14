@@ -17,6 +17,32 @@ To generate a new work type, we follow the instructions on the Hyrax github page
 
 You can see the results in [the generate_etd_work branch on github](https://github.com/curationexperts/emory-camp/compare/generate_etd_work).
 
+### Run a local test suite
+
+In this workshop, we're going to follow the practices recommended by [Test Driven Development](https://en.wikipedia.org/wiki/Test-driven_development). That means we're going to be writing automated tests for each new feature we develop. In order to do that, we first need to set up an automated test suite.
+
+Hydra software uses [rspec](http://rspec.info/) for testing. When we generated a new Hyrax work type, we also auto-generated some rspec tests for that new work type. However, we need to do some setup before those tests will run.
+
+1. Add rspec required gems to your Gemfile, in one of the `group :development, :test` blocks:
+```
+group :development, :test do
+  # Call 'byebug' anywhere in the code to stop execution and get a debugger console
+  gem 'byebug', platform: :mri
+  gem 'capybara'
+  gem 'database_cleaner'
+  gem 'rspec', "~> 3.5"
+  gem 'rspec-rails', "~> 3.5"
+  gem 'shoulda-matchers'
+end
+```
+2. Run `bundle install` to make sure those gems are installed
+3. Add [this `rails_helper.rb` file](https://github.com/curationexperts/emory-camp/blob/test_suite_setup/spec/rails_helper.rb) to the `spec` folder
+4. Add [this `spec_helper.rb` file](https://github.com/curationexperts/emory-camp/blob/test_suite_setup/spec/spec_helper.rb) to the `spec folder
+5. Add [this `ci.rake` file](https://github.com/curationexperts/emory-camp/blob/test_suite_setup/lib/tasks/ci.rake) to `lib/tasks`
+6. Run `bundle exec rake ci`. You should see your test suite run. It will have one failing test. 
+
+Note: You can see the outcome of these steps in [the test_suite_setup branch](https://github.com/curationexperts/emory-camp/tree/test_suite_setup).
+
 9:00am Run your test suite - what tests are being run (provide RSpec setup) 
 TODO: Prep exact setup - provide ci rake task that will spin up fedora and solr
 Cue for Bess & Mark - mention CI & Travis - links in resources
