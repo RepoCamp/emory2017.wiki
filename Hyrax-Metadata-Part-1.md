@@ -11,6 +11,12 @@ Goals:
 
 ### Generate a new work type
 
+To generate a new work type, we follow the instructions on the Hyrax github page. In this case, our work type will be Etd (an acronym that stands for "Electronic Theses and Dissertations). 
+
+`rails generate hyrax:work Etd`
+
+You can see the results in [the generate_etd_work branch on github](https://github.com/curationexperts/emory-camp/compare/generate_etd_work).
+
 9:00am Run your test suite - what tests are being run (provide RSpec setup) 
 TODO: Prep exact setup - provide ci rake task that will spin up fedora and solr
 Cue for Bess & Mark - mention CI & Travis - links in resources
