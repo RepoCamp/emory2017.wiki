@@ -43,13 +43,32 @@ end
 
 Note: You can see the outcome of these steps in [the test_suite_setup branch](https://github.com/curationexperts/emory-camp/tree/test_suite_setup).
 
-9:00am Run your test suite - what tests are being run (provide RSpec setup) 
-TODO: Prep exact setup - provide ci rake task that will spin up fedora and solr
-Cue for Bess & Mark - mention CI & Travis - links in resources
-9:15am “Let’s add a new metadata field”
-Feature test: 
-Make a feature test for how the “Add a new ETD” feature works now
-We will provide the code for this (capybara walk through of submitting a thesis) + fixture object (https://github.com/curationexperts/laevigata/blob/584186d446773e03b640cd3c7ac94cca8f780e7c/spec/features/create_etd_spec.rb )
+**For discussion:**
+
+* Compare the structure of our `/spec` directory to our `app` directory
+* What is a rake task? What kinds of jobs make good rake tasks?
+* Let's read through the `ci.rake` file together. What is it doing?
+* CI stands for "continuous integration". What does that mean? How might we run this automatically? (e.g., travis-ci) 
+
+### Add a metadata field to our work type
+
+#### Write a feature spec for adding an ETD
+
+First we're going to edit our failing test to make it pass. Right now it is trying, and failing, to submit a new ETD. 
+
+1. Replace the file at `spec/features/create_etd_spec.rb` with [the create_etd.rb file on github](https://github.com/curationexperts/emory-camp/blob/add_metadata_1/spec/features/create_etd_spec.rb).
+2. Make a directory called `spec/fixtures` and add [this sample thesis file on github](https://github.com/curationexperts/emory-camp/blob/add_metadata_1/spec/fixtures/emory_7tjfb-FILE) to it.
+3. Run your test suite again, and it should pass this time:
+```
+bundle exec rake ci
+```
+
+**For discussion:**
+
+* Let's read through the feature spec together. What is it doing? 
+* Compare this with entering the same information manually into our local development environment. 
+* What is a fixture object?
+
 Make sure it’s green 
 Add our same metadata field to the feature spec
 Watch it fail
