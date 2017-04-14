@@ -41,7 +41,7 @@ end
 5. Add [this `ci.rake` file](https://github.com/curationexperts/emory-camp/blob/test_suite_setup/lib/tasks/ci.rake) to `lib/tasks`
 6. Run `bundle exec rake ci`. You should see your test suite run. It will have one failing test. 
 
-Note: You can see the outcome of these steps in [the test_suite_setup branch](https://github.com/curationexperts/emory-camp/tree/test_suite_setup).
+**Note:** You can see the outcome of these steps in [the test_suite_setup branch](https://github.com/curationexperts/emory-camp/tree/test_suite_setup).
 
 **For discussion:**
 
@@ -63,7 +63,7 @@ First we're going to edit our failing test to make it pass. Right now it is tryi
 bundle exec rake ci
 ```
 
-**Note: you can see the outcome of this section in [the `add_metadata_1` branch on github](https://github.com/curationexperts/emory-camp/tree/add_metadata_1)
+**Note:** you can see the outcome of this section in [the `add_metadata_1` branch](https://github.com/curationexperts/emory-camp/tree/add_metadata_1)
 
 **For discussion:**
 
