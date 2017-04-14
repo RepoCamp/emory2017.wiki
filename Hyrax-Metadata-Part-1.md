@@ -2,11 +2,15 @@ This guide assumes you are staring with a template generated instance of Hyrax. 
 
 ## Goals:
 
-  * [Generate a new work type](#goals_generate-a-new-work-type)
-  * [Run a local test suite](#goals_run-a-local-test-suite)
-    * [Write a feature spec for adding an ETD](#goals_write-a-feature-spec-for-adding-an-etd)
-  * [Add a metadata field](#goals_add-a-metadata-field)
-  * Be able to create a new object that uses our new metadata field
+  * [Generate a new work type](#generate-a-new-work-type)
+  * [Run a local test suite](#run-a-local-test-suite)
+    * [Write a feature spec for adding an ETD](#write-a-feature-spec-for-adding-an-etd)
+  * [Add a metadata field](#add-a-metadata-field)
+    * [Add a new metadata field to our feature spec](#add-a-new-metadata-field-to-our-feature-spec)
+    * [Add a new metadata field to our model](#add-a-new-metadata-field-to-our-model)
+    * [Add a new metadata field to our form](#add-a-new-metadata-field-to-our-form)
+  * [Pair exercise](#pair-exercise)
+
 
 ### Generate a new work type
 
@@ -25,15 +29,15 @@ Hydra software uses [rspec](http://rspec.info/) for testing. When we generated a
 
 1. Add rspec required gems to your Gemfile, in one of the `group :development, :test` blocks:
 ```
-group :development, :test do
-  # Call 'byebug' anywhere in the code to stop execution and get a debugger console
-  gem 'byebug', platform: :mri
-  gem 'capybara'
-  gem 'database_cleaner'
-  gem 'rspec', "~> 3.5"
-  gem 'rspec-rails', "~> 3.5"
-  gem 'shoulda-matchers'
-end
+  group :development, :test do
+    # Call 'byebug' anywhere in the code to stop execution and get a debugger console
+    gem 'byebug', platform: :mri
+    gem 'capybara'
+    gem 'database_cleaner'
+    gem 'rspec', "~> 3.5"
+    gem 'rspec-rails', "~> 3.5"
+    gem 'shoulda-matchers'
+  end
 ```
 2. Run `bundle install` to make sure those gems are installed
 3. Add [this `rails_helper.rb` file](https://github.com/curationexperts/emory-camp/blob/test_suite_setup/spec/rails_helper.rb) to the `spec` folder
@@ -126,22 +130,22 @@ Whether the ETD model has a degree field.
   1. Open `spec/models/etd_spec.rb`. Notice that this is a stub test that was auto-generated
   when we created our ETD work type. Replace lines 6 - 8 (the bits inside the `RSpec.describe` block) with this:
   ```
-  describe "#degree" do
-    context "with a new ETD" do
-      it "has no degree value when it is first created" do
-        etd = Etd.new
-        expect(etd.degree).to be_empty
+    describe "#degree" do
+      context "with a new ETD" do
+        it "has no degree value when it is first created" do
+          etd = Etd.new
+          expect(etd.degree).to be_empty
+        end
       end
-    end
 
-    context "with an ETD that has a degree defined" do
-      it "can set and retrieve a degree value" do
-        etd = Etd.new
-        etd.degree = ["Bachelor of Arts with Honors"]
-        expect(etd.degree).to eq(["Bachelor of Arts with Honors"])
+      context "with an ETD that has a degree defined" do
+        it "can set and retrieve a degree value" do
+          etd = Etd.new
+          etd.degree = ["Bachelor of Arts with Honors"]
+          expect(etd.degree).to eq(["Bachelor of Arts with Honors"])
+        end
       end
     end
-  end
   ```
   2. Run your test suite again. Now you have two failing tests! Our unit test is
   failing with an error something like `method_missing: undefined method 'degree'`
@@ -155,22 +159,24 @@ Whether the ETD model has a degree field.
 **For discussion:**
 
 * Why do we have feature tests and unit tests?
+* What is Capybara?
+* Why is the degree String in brackets?
 
-#### Add a new metadata field to our ETD creation screen
+#### Add a new metadata field to our form
 
 Now our ETD model has the field we want to add, but that field isn't being shown on our new ETD form.
 
   1. As before, we will add our test first. Edit `spec/forms/hyrax/etd_form_spec.rb` and replace the parts inside the `Rspec.describe` block with:
   ```
-  subject { form }
-  let(:etd)     { Etd.new }
-  let(:ability) { Ability.new(nil) }
-  let(:request) { nil }
-  let(:form)    { described_class.new(etd, ability, request) }
-  it "has the expected terms" do
-    expect(form.terms).to include(:title)
-    expect(form.terms).to include(:degree)
-  end
+    subject { form }
+    let(:etd)     { Etd.new }
+    let(:ability) { Ability.new(nil) }
+    let(:request) { nil }
+    let(:form)    { described_class.new(etd, ability, request) }
+    it "has the expected terms" do
+      expect(form.terms).to include(:title)
+      expect(form.terms).to include(:degree)
+    end
   ```
   2. Run your test suite and notice that the etd_form_spec is now failing:
   ```
@@ -181,6 +187,13 @@ Now our ETD model has the field we want to add, but that field isn't being shown
   self.terms += [:degree]
   ```
   4. Run your test suite again (`bundle exec rake ci`) and all your tests, including your feature test, should now pass.
+
+**For discussion:**
+
+  * How are the model test and the form test different? How are they the same?
+
+**Note:**
+You can see [all the changes made during this exercise on the github repo](https://github.com/curationexperts/emory-camp/commit/e3973697b846eb036bac0ea042edd90ec28b5004).
 
 ### Pair exercise
 
