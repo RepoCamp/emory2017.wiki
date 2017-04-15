@@ -5,3 +5,4 @@ Welcome to the emory-camp wiki!
 
 ## Tuesday Afternoon
 [Hyrax Metadata Part 2](Hyrax-Metadata-Part-2)
+[Hyrax Metadata Part 3](Hyrax-Metadata-Part-3)
