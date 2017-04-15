@@ -41,20 +41,66 @@ A common pattern in Hydra and Blacklight is that the application will inherit so
 default behavior and we have to override it in order to make local changes. In
 this case, the show behavior we want to override is coming from [the default work_show_presenter in Hyrax](https://github.com/projecthydra-labs/hyrax/blob/master/app/presenters/hyrax/work_show_presenter.rb). In order to customize our show view, we have to copy that file to our local application and make the changes there.
 
-#### Write a test for our custom presenter
+#### Write a custom presenter
 
 Again, we want to write our test first.
 
-  1. Copy the sample etd_presenter_spec.rb to `spec/presenters/etd_presenter_spec.rb`
+  1. Copy the sample etd_presenter_spec.rb to `spec/presenters/etd_presenter_spec.rb`. Note, our `degree` field has already been added to this file.
+  2. Create the following in `app/presenters/etd_presenter.rb` as a starting point for our custom presenter class:
+  ```
+    class EtdPresenter < Hyrax::WorkShowPresenter
+    end
+  ```
+  3. Run your test suite (`bundle exec rake ci`). It will fail with the message
+  `Failure/Error: it { is_expected.to delegate_method(:degree).to(:solr_document) }`
+  4. Add this line to your etd_presenter.rb file:
+  ```
+    delegate :degree, to: :solr_document
+  ```
+  5. Run your test suite again, and notice that our etd_presenter_spec now passes.
 
-We have to make a custom presenter for our ETD class
-Write the test first:
-[non_fg_feature_show_spec d916186] Add a test for the etd_presenter -- it will fail with uninitialized constant EtdPresenter
-Define the class to use to control the show page
-Display of the show page for a work is controlled by a presenter class specified in the controller. This is not automatically generated and set by the generator process. By default, Hyrax's work_show_presenter.rb class is used for show pages.
-Create the following as a starting point for the custom presenter class.
-# app/presenters/etd_presenter.rb
-class EtdPresenter < Hyrax::WorkShowPresenter
-end
-Assign the presenter class in the generated controller. Edit app/controllers/hyrax/etd_controller.rb and add the following line under the curation_concern_type assignment.
- self.show_presenter = EtdPresenter
+**For discussion:** What does it mean to say that the method has been delegated to solr_document?
+
+#### Use our custom presenter
+
+Now that we have a custom presenter we have to tell our ETD class to use it.
+
+  1. Edit `app/controllers/hyrax/etd_controller.rb` and add the following line under the curation_concern_type assignment:
+  ```
+  self.show_presenter = EtdPresenter
+  ```
+
+#### Add the field to solr_document
+
+  1. Edit `app/models/solr_document.rb` and add this method:
+  ```
+    def degree
+      self[Solrizer.solr_name('degree')]
+    end
+  ```
+
+#### Add the field to the view
+
+  1. Copy [Hyrax's `app/views/hyrax/base/_attribute_rows.html.erb`](https://github.com/projecthydra-labs/hyrax/blob/master/app/views/hyrax/base/_attribute_rows.html.erb) to the same directory structure in your app
+  2. Edit your newly created local copy of `_attribute_rows.html.erb` to include your metadata field:
+  ```
+    <%= presenter.attribute_to_html(:degree) %>
+  ```
+
+#### Add your field to the solr index
+
+  1. Edit `app/model/etd.rb` and add instructions for how the `degree` field should be indexed:
+  ```
+    property :degree, predicate: "http://vivoweb.org/ontology/core#AcademicDegree" do |index|
+      index.as :stored_searchable
+    end
+  ```
+  2. Run your test suite again (`bundle exec rake ci`) and your feature test should now pass
+
+
+**Note:**
+You can see [all the changes made during this exercise on the github repo](https://github.com/curationexperts/emory-camp/commit/e58425f5aea3eacc6ca0acd2e31476b81e4212a5).
+
+### Pair exercise
+
+We added one metadata field here: degree. Choose either department or school and add a second metadata field. Or, define your own metadata field, as long as you pick something that can be a simple string.
