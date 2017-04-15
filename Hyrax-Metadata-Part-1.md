@@ -16,7 +16,9 @@ This guide assumes you are staring with a template generated instance of Hyrax. 
 
 To generate a new work type, we follow [the instructions on the Hyrax github page](https://github.com/projecthydra-labs/hyrax#generate-a-work-type). In this case, our work type will be Etd (an acronym that stands for "Electronic Theses and Dissertations).
 
-`rails generate hyrax:work Etd`
+```bash
+rails generate hyrax:work Etd
+```
 
 You can see the results in [the generate_etd_work branch on github](https://github.com/curationexperts/emory-camp/compare/generate_etd_work).
 
@@ -28,7 +30,7 @@ In this workshop, we're going to follow the practices recommended by [Test Drive
 Hydra software uses [rspec](http://rspec.info/) for testing. When we generated a new Hyrax work type, we also auto-generated some rspec tests for that new work type. However, we need to do some setup before those tests will run.
 
 1. Add rspec required gems to your Gemfile, in one of the `group :development, :test` blocks:
-```
+```ruby
   group :development, :test do
     # Call 'byebug' anywhere in the code to stop execution and get a debugger console
     gem 'byebug', platform: :mri
@@ -129,7 +131,7 @@ Whether the ETD model has a degree field.
 
   1. Open `spec/models/etd_spec.rb`. Notice that this is a stub test that was auto-generated
   when we created our ETD work type. Replace lines 6 - 8 (the bits inside the `RSpec.describe` block) with this:
-  ```
+  ```ruby
     describe "#degree" do
       context "with a new ETD" do
         it "has no degree value when it is first created" do
