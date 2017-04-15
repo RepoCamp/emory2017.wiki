@@ -2,26 +2,25 @@ This guide assumes you are staring with a template generated instance of Hyrax. 
 
 ## Goals:
 
-  * [Add the field to the show view]()
-    * [Add a show spec](#generate-a-new-work-type)
-    * [Add the new metadata field to your show spec]()
-  * [Run a local test suite](#run-a-local-test-suite)
-    * [Write a feature spec for adding an ETD](#write-a-feature-spec-for-adding-an-etd)
-  * [Add a metadata field](#add-a-metadata-field)
+  * [Add the field to the show view](#add-the-field-to-the-show-view)
+    * [Add a show feature](#add-a-show-feature)
+    * [Add the new metadata field to your show feature](#add-the-new-metadata-field-to-your-show-feature)
+    * [Make a custom presenter for our ETD class](#make-a-custom-presenter-for-our-etd-class)
+  * [Add a field to views and solr](#add-a-metadata-field)
     * [Add a new metadata field to our feature spec](#add-a-new-metadata-field-to-our-feature-spec)
     * [Add a new metadata field to our model](#add-a-new-metadata-field-to-our-model)
     * [Add a new metadata field to our form](#add-a-new-metadata-field-to-our-form)
   * [Pair exercise](#pair-exercise)
 
 ## Add the field to the show view
-### Add a show spec
+### Add a show feature
 
 In part one of this tutorial, we started by writing a feature spec for making a new ETD. For part two, we're going to start by writing a feature spec for displaying an ETD.
 
   1. Copy [this `show_etd_spec.rb` file](https://github.com/curationexperts/emory-camp/blob/a75fb0f99eb2cd65f677c5b3cbd8854c0214d80f/spec/features/show_etd_spec.rb) to `spec/features`
   2. Run your test suite (`bundle exec rake ci`). Everything should pass.
 
-### Add the new metadata field to your show spec
+### Add the new metadata field to your show feature
 
   1. Add your new metadata field to the show spec you just created. You'll need
   to add it in three places:
@@ -70,22 +69,7 @@ Now that we have a custom presenter we have to tell our ETD class to use it.
   self.show_presenter = EtdPresenter
   ```
 
-#### Add the field to solr_document
-
-  1. Edit `app/models/solr_document.rb` and add this method:
-  ```
-    def degree
-      self[Solrizer.solr_name('degree')]
-    end
-  ```
-
-#### Add the field to the view
-
-  1. Copy [Hyrax's `app/views/hyrax/base/_attribute_rows.html.erb`](https://github.com/projecthydra-labs/hyrax/blob/master/app/views/hyrax/base/_attribute_rows.html.erb) to the same directory structure in your app
-  2. Edit your newly created local copy of `_attribute_rows.html.erb` to include your metadata field:
-  ```
-    <%= presenter.attribute_to_html(:degree) %>
-  ```
+### Add a field to view partial and solr
 
 #### Add your field to the solr index
 
@@ -95,7 +79,24 @@ Now that we have a custom presenter we have to tell our ETD class to use it.
       index.as :stored_searchable
     end
   ```
-  2. Run your test suite again (`bundle exec rake ci`) and your feature test should now pass
+
+#### Add the field to solr_document
+
+  1. Edit `app/models/solr_document.rb` and add this method:
+  ```
+    def degree
+      self[Solrizer.solr_name('degree')]
+    end
+  ```
+
+#### Add the field to the view partial
+
+  1. Copy [Hyrax's `app/views/hyrax/base/_attribute_rows.html.erb`](https://github.com/projecthydra-labs/hyrax/blob/master/app/views/hyrax/base/_attribute_rows.html.erb) to the same directory structure in your app
+  2. Edit your newly created local copy of `_attribute_rows.html.erb` to include your metadata field:
+  ```
+    <%= presenter.attribute_to_html(:degree) %>
+  ```
+  3. Run your test suite again (`bundle exec rake ci`) and your feature test should now pass
 
 
 **Note:**
