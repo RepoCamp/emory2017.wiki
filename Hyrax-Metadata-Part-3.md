@@ -1,10 +1,11 @@
 ## Metadata Part 3 Goals:
 
-  * [Add field to search results]()
-    * [Make a field facetable]()
-    * [Edit show spec](#generate-a-new-work-type)
-    * [Reindex field as facetable]()
-    * [Update view to make field clickable]
+  * [Add field to search results](#add-field-to-search-results)
+    * [Write a feature spec for our search](#write-a-feature-spec-for-our-search)
+    * [Add our metadata field to Blacklight config](#add-our-metadata-field-to-blacklight-config)
+  * [Make a field facetable](#make-a-field-facetable)
+    * [Edit the search feature spec](#edit-the-search-feature-spec)
+    * [Index metadata field as facetable](#index-the-metadata-field-as-facetable)
   * [Pair exercise](#pair-exercise)
 
 
@@ -72,7 +73,7 @@ This time, we're not just going to look for whether our `degree` field shows up 
   ```
   3. Run your test suite again and it should pass.
 
-**Note:** You can see [the changes we made in this section on github](https://github.com/curationexperts/emory-camp/commit/df234c3e8527eb73e7aa4bfc4073d0c242e5ca74). 
+**Note:** You can see [the changes we made in this section on github](https://github.com/curationexperts/emory-camp/commit/df234c3e8527eb73e7aa4bfc4073d0c242e5ca74).
 
 ### Pair exercise
 
