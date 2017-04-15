@@ -1,106 +1,79 @@
-This guide assumes you are staring with a template generated instance of Hyrax. To create one, follow the [instructions on the Hyrax github page](https://github.com/projecthydra-labs/hyrax). Or, you can look at [one we created specifically for this guide](https://github.com/curationexperts/emory-camp/commit/0722dbd4fff2c8a0848aaa8d9cf57bb82fc5a740). This is the second part of the tutorial, and it assumes you've already added metadata fields to your model and form in part 1.
+## Metadata Part 3 Goals:
 
-## Goals:
-
-  * [Add the field to the show view]()
-    * [Add a show spec](#generate-a-new-work-type)
-    * [Add the new metadata field to your show spec]()
-  * [Run a local test suite](#run-a-local-test-suite)
-    * [Write a feature spec for adding an ETD](#write-a-feature-spec-for-adding-an-etd)
-  * [Add a metadata field](#add-a-metadata-field)
-    * [Add a new metadata field to our feature spec](#add-a-new-metadata-field-to-our-feature-spec)
-    * [Add a new metadata field to our model](#add-a-new-metadata-field-to-our-model)
-    * [Add a new metadata field to our form](#add-a-new-metadata-field-to-our-form)
+  * [Add field to search results]()
+    * [Make a field facetable]()
+    * [Edit show spec](#generate-a-new-work-type)
+    * [Reindex field as facetable]()
+    * [Update view to make field clickable]
   * [Pair exercise](#pair-exercise)
 
-## Add the field to the show view
-### Add a show spec
 
-In part one of this tutorial, we started by writing a feature spec for making a new ETD. For part two, we're going to start by writing a feature spec for displaying an ETD.
+## Add field to search results
 
-  1. Copy [this `show_etd_spec.rb` file](https://github.com/curationexperts/emory-camp/blob/a75fb0f99eb2cd65f677c5b3cbd8854c0214d80f/spec/features/show_etd_spec.rb) to `spec/features`
-  2. Run your test suite (`bundle exec rake ci`). Everything should pass.
+One of the requirements of [our ticket](https://waffle.io/curationexperts/laevigata/cards/58e4329a3fb2ef00880e5997) is to add our new metadata field to the search results screen.
 
-### Add the new metadata field to your show spec
+#### Write a feature spec for our search
 
-  1. Add your new metadata field to the show spec you just created. You'll need
-  to add it in three places:
-    * 1: As a let statement, where you define the value: `let(:degree) { ['Bachelor of Arts with Honors'] }`
-    * 2: In the Etd.new block
-    * 3: In the expectations
-    * See this [diff on github](https://github.com/curationexperts/emory-camp/commit/5faee9ac54f3bee16c2b79e9b06898f20bf0eb80) for what it should look like when you're done.
-  2. Run your test suite again (`bundle exec rake ci`). It should fail with the
-  message `Failure/Error: expect(page).to have_content etd.degree.first`.
+You might be able to guess by now, the first thing we'll do is write a feature spec.
 
-This tells us that our test setup ran successfully (an ETD was created with a degree
-field) but the show page doesn't display that field yet.
-
-### Make a custom presenter for our ETD class
-
-A common pattern in Hydra and Blacklight is that the application will inherit some
-default behavior and we have to override it in order to make local changes. In
-this case, the show behavior we want to override is coming from [the default work_show_presenter in Hyrax](https://github.com/projecthydra-labs/hyrax/blob/master/app/presenters/hyrax/work_show_presenter.rb). In order to customize our show view, we have to copy that file to our local application and make the changes there.
-
-#### Write a custom presenter
-
-Again, we want to write our test first.
-
-  1. Copy the sample etd_presenter_spec.rb to `spec/presenters/etd_presenter_spec.rb`. Note, our `degree` field has already been added to this file.
-  2. Create the following in `app/presenters/etd_presenter.rb` as a starting point for our custom presenter class:
+  1. Copy [this `search_etd_spec.rb` file from github](https://github.com/curationexperts/emory-camp/blob/b7cc63d95daf866b898d84b0190f49c71d3853c1/spec/features/search_etd_spec.rb) to `spec/features`
+  2. Run your test suite. Everything should pass. This feature spec describes the
+  search functionality as it currently exists.
+  3. Edit `search_etd_spec.rb` and add a line to check for your new metadata field,
+  like this:
   ```
-    class EtdPresenter < Hyrax::WorkShowPresenter
-    end
+    expect(page).to have_content etd.degree.first
   ```
-  3. Run your test suite (`bundle exec rake ci`). It will fail with the message
-  `Failure/Error: it { is_expected.to delegate_method(:degree).to(:solr_document) }`
-  4. Add this line to your etd_presenter.rb file:
+  4. Run your test suite again. That test should now fail with the message `Failure/Error: expect(page).to have_content etd.degree.first`
+
+#### Add our metadata field to Blacklight config
+
+Because our search behavior is inherited from Blacklight, in order to change what
+fields are being displayed in the search results, we have to update the application's Blacklight config.
+
+  1. Edit app/controllers/catalog_controller.rb and look for the section including add_index_field statements. Add the following:
   ```
-    delegate :degree, to: :solr_document
+    config.add_index_field solr_name("contact_email", :stored_searchable), label: "Contact Email"
   ```
-  5. Run your test suite again, and notice that our etd_presenter_spec now passes.
+  2. Run your test suite again, and your search feature should now pass.
 
-**For discussion:** What does it mean to say that the method has been delegated to solr_document?
+**Note:** You can see [the changes make in this section on github](https://github.com/curationexperts/emory-camp/commit/4482da18078b525e9e7cd298490bd408c5f002ce)
 
-#### Use our custom presenter
+## Make a field facetable
+### Edit the search feature spec
 
-Now that we have a custom presenter we have to tell our ETD class to use it.
+This time, we're not just going to look for whether our `degree` field shows up in the search results, we're going to make it a facetable field, and make it appear in the left hand facets menu.
 
-  1. Edit `app/controllers/hyrax/etd_controller.rb` and add the following line under the curation_concern_type assignment:
+  1. Add these lines to the end of your search feature spec:
   ```
-  self.show_presenter = EtdPresenter
+  expect(page).to have_xpath("//h3", text: "Creator")
+  expect(page).to have_link(etd.creator.first, class: "facet_select")
   ```
-
-#### Add the field to solr_document
-
-  1. Edit `app/models/solr_document.rb` and add this method:
+  2. Run your test suite (`bundle exec rake ci`). Everything should pass. These lines describe functionality that already exists on your search results page.
+  3. Now add a test for new behavior that doesn't exist yet:
   ```
-    def degree
-      self[Solrizer.solr_name('degree')]
-    end
+  expect(page).to have_xpath("//h3", text: "Degree")
+  expect(page).to have_link(etd.degree.first, class: "facet_select")
   ```
+  4. Run your test suite again and your search feature will fail
 
-#### Add the field to the view
+### Index the metadata field as facetable
 
-  1. Copy [Hyrax's `app/views/hyrax/base/_attribute_rows.html.erb`](https://github.com/projecthydra-labs/hyrax/blob/master/app/views/hyrax/base/_attribute_rows.html.erb) to the same directory structure in your app
-  2. Edit your newly created local copy of `_attribute_rows.html.erb` to include your metadata field:
-  ```
-    <%= presenter.attribute_to_html(:degree) %>
-  ```
-
-#### Add your field to the solr index
-
-  1. Edit `app/model/etd.rb` and add instructions for how the `degree` field should be indexed:
+  1. Edit `app/models/etd.rb`. Change the way `degree` is indexed to include `:facetable`:
   ```
     property :degree, predicate: "http://vivoweb.org/ontology/core#AcademicDegree" do |index|
-      index.as :stored_searchable
+      index.as :stored_searchable, :facetable
     end
   ```
-  2. Run your test suite again (`bundle exec rake ci`) and your feature test should now pass
+  2. Edit `app/controllers/catalog_controller.rb` and around line 46 add this line,
+  right under the Creator facet:
+  ```
+  config.add_facet_field solr_name("degree", :facetable), label: "Degree", limit: 5
+  ```
+  3. Run your test suite again and it should pass.
 
-
-**Note:**
-You can see [all the changes made during this exercise on the github repo](https://github.com/curationexperts/emory-camp/commit/e58425f5aea3eacc6ca0acd2e31476b81e4212a5).
+**Note:** You can see [the changes we made in this section on github](https://github.com/curationexperts/emory-camp/commit/df234c3e8527eb73e7aa4bfc4073d0c242e5ca74). 
 
 ### Pair exercise
 
-We added one metadata field here: degree. Choose either department or school and add a second metadata field. Or, define your own metadata field, as long as you pick something that can be a simple string.
+We made one field into a facet. Choose either department or school and add a second metadata field. Or, define your own metadata field, as long as you pick something that can be a simple string.
