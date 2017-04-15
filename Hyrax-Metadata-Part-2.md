@@ -6,10 +6,10 @@ This guide assumes you are staring with a template generated instance of Hyrax. 
     * [Add a show feature](#add-a-show-feature)
     * [Add the new metadata field to your show feature](#add-the-new-metadata-field-to-your-show-feature)
     * [Make a custom presenter for our ETD class](#make-a-custom-presenter-for-our-etd-class)
-  * [Add a field to views and solr](#add-a-metadata-field)
-    * [Add a new metadata field to our feature spec](#add-a-new-metadata-field-to-our-feature-spec)
-    * [Add a new metadata field to our model](#add-a-new-metadata-field-to-our-model)
-    * [Add a new metadata field to our form](#add-a-new-metadata-field-to-our-form)
+  * [Add a field to views and solr](#add-a-field-to-view-partial-and-solr)
+    * [Add your field to the solr index](#add-your-field-to-the-solr-index)
+    * [Add a field to solr document](#add-the-field-to-solr_document)
+    * [Add a field to the view partial](#add-the-field-to-the-view-partial)
   * [Pair exercise](#pair-exercise)
 
 ## Add the field to the show view
