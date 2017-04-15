@@ -46,14 +46,14 @@ Again, we want to write our test first.
 
   1. Copy the sample etd_presenter_spec.rb to `spec/presenters/etd_presenter_spec.rb`. Note, our `degree` field has already been added to this file.
   2. Create the following in `app/presenters/etd_presenter.rb` as a starting point for our custom presenter class:
-  ```
+  ```ruby
     class EtdPresenter < Hyrax::WorkShowPresenter
     end
   ```
   3. Run your test suite (`bundle exec rake ci`). It will fail with the message
   `Failure/Error: it { is_expected.to delegate_method(:degree).to(:solr_document) }`
   4. Add this line to your etd_presenter.rb file:
-  ```
+  ```ruby
     delegate :degree, to: :solr_document
   ```
   5. Run your test suite again, and notice that our etd_presenter_spec now passes.
@@ -65,7 +65,7 @@ Again, we want to write our test first.
 Now that we have a custom presenter we have to tell our ETD class to use it.
 
   1. Edit `app/controllers/hyrax/etd_controller.rb` and add the following line under the curation_concern_type assignment:
-  ```
+  ```ruby
   self.show_presenter = EtdPresenter
   ```
 
@@ -74,7 +74,7 @@ Now that we have a custom presenter we have to tell our ETD class to use it.
 #### Add your field to the solr index
 
   1. Edit `app/model/etd.rb` and add instructions for how the `degree` field should be indexed:
-  ```
+  ```ruby
     property :degree, predicate: "http://vivoweb.org/ontology/core#AcademicDegree" do |index|
       index.as :stored_searchable
     end
@@ -83,7 +83,7 @@ Now that we have a custom presenter we have to tell our ETD class to use it.
 #### Add the field to solr_document
 
   1. Edit `app/models/solr_document.rb` and add this method:
-  ```
+  ```ruby
     def degree
       self[Solrizer.solr_name('degree')]
     end

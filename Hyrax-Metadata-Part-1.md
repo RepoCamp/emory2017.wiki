@@ -65,7 +65,7 @@ Let's fix our failing test. Right now it is trying, and failing, to submit a new
 1. Replace the file at `spec/features/create_etd_spec.rb` with [the create_etd.rb file on github](https://github.com/curationexperts/emory-camp/blob/add_metadata_1/spec/features/create_etd_spec.rb).
 2. Make a directory called `spec/fixtures` and add [this sample thesis file on github](https://github.com/curationexperts/emory-camp/blob/add_metadata_1/spec/fixtures/emory_7tjfb-FILE) to it.
 3. Run your test suite again, and it should pass this time:
-```
+```bash
 bundle exec rake ci
 ```
 
@@ -99,12 +99,12 @@ but also the linked data predicate we should use. In this example, we're going t
 #### Add a new metadata field to our feature spec
 
   1. Add these lines to `spec/features/create_etd_spec.rb`, after the Keyword line:
-  ```
+  ```ruby
   click_link("Additional fields")
   fill_in "Degree", with: "Bachelor of Arts with Honors"
   ```
   2. Run your test suite again. It will fail with the error:
-  ```
+  ```ruby
   Capybara::ElementNotFound:
   Unable to find field "Degree"
   ```
@@ -152,7 +152,7 @@ Whether the ETD model has a degree field.
   2. Run your test suite again. Now you have two failing tests! Our unit test is
   failing with an error something like `method_missing: undefined method 'degree'`
   3. Edit `app/models/etd.rb` and add this line at the bottom of the class block:
-  ```
+  ```ruby
   property :degree, predicate: "http://vivoweb.org/ontology/core#AcademicDegree"
 
   ```
@@ -169,7 +169,7 @@ Whether the ETD model has a degree field.
 Now our ETD model has the field we want to add, but that field isn't being shown on our new ETD form.
 
   1. As before, we will add our test first. Edit `spec/forms/hyrax/etd_form_spec.rb` and replace the parts inside the `Rspec.describe` block with:
-  ```
+  ```ruby
     subject { form }
     let(:etd)     { Etd.new }
     let(:ability) { Ability.new(nil) }
@@ -185,7 +185,7 @@ Now our ETD model has the field we want to add, but that field isn't being shown
   Failure/Error: expect(form.terms).to include(:degree)
   ```
   3. Edit `app/forms/hyrax/etd_form.rb` and add this line:
-  ```
+  ```ruby
   self.terms += [:degree]
   ```
   4. Run your test suite again (`bundle exec rake ci`) and all your tests, including your feature test, should now pass.
