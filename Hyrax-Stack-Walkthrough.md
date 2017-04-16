@@ -43,15 +43,18 @@ You rarely see this in the real world...
        *Notice the Requirements section in the* **SAVE WORK** *panel*
     1. Click the checkbox for the deposit agreement and click the **SAVE** button
     1. Wait a second and take a look at your new ETD!
+1. Now that you have something in your repository, let's take a look at it
+    * **User Interface:** go to [http://localhost:3000](http://localhost:3000), click on the search icon  
+        *you should see your new item listed in the results along with a facet list to the left*  
+    * **Rails console:** check `Etd.count`, then `Collection.count` again  
+        *you now have 1 Etd and no collections*  
+    * **Fedora:** go to [http://localhost:8984/rest/](http://localhost:8984/rest/) and you'll see a new child container.  
+        Click on the link to [http://localhost:8984/rest/dev](http://localhost:8984/rest/dev) and take a look  
+        *note the number of children in this container*  
+    * **Solr:** go to [http://localhost:8983/solr/#/hydra-development](http://localhost:8983/solr/#/hydra-development)  
+        *check whether the document counts under "Statistics" has changed*
    
 
-3. Add metadata - note checkmark for required metadata
-4. Add a file, note checkmark for Add files
-5. Set visibility, accept deposit agreement, don't save yet...
-6. Refresh fedora, Work.count
-7. Save new work
-8. Note processes - characterization, derivative(s), assign access (default most restrictive)
-9. Refresh
 10. Open file in new tab - note technical metadata
 11. Download file (in new tab)
 12. Refresh Fedora
