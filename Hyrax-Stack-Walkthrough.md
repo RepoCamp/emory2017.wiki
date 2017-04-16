@@ -1,14 +1,26 @@
-PREP
-1. Restore snapshot `vagrant snapshot go demo-ready`
-2. Start console, solr, fedora, and rails server windows
-3. Check UI, Solr, Fedora
+This guide assumes you are staring with a template generated instance of Hyrax. To create one, follow the [instructions on the Hyrax github page](https://github.com/projecthydra-labs/hyrax#creating-a-hyrax-based-app). Or, you can look at [one we created specifically for this guide](https://github.com/curationexperts/emory-camp/commit/0722dbd4fff2c8a0848aaa8d9cf57bb82fc5a740).
 
-DEMO
-Setup: Generate/install a vanilla version of Sufia 7.2.0 and start Solr, Fedora, Webserver, and console
-https://github.com/projecthydra/sufia#creating-a-sufia-based-app
-1. Empty repository - you may never see this in the real world - UI, Fedora, console
-    a. Work.count
-    b. Collection.count
+## Goals:
+
+* Understand the way an item in Hyrax
+  * is displayed in the User Interface, 
+  * is represented in ruby 
+  * is stored in Fedora Commons
+  * is indexed in Solr
+
+### Prerequisites 
+* Install and configure Hyrax with at least one work type
+* Set background jobs to run inline or start background workers
+* Start Solr, Fedora, and Rails web server `HOST='0.0.0.0' rails hydra:server`
+
+## Steps
+1. Inspect an empty repository  
+
+You rarely see this in the real world...
+    a. User Interface: go to [http://localhost:3000](http://localhost:3000), click on the search icon
+    b. Rails console: in a new window, `rails c`, then enter `Work.count`, then `Collection.count`
+    c. Fedora: go to http:
+
 2. Go to Dashboard - create new work
 3. Add metadata - note checkmark for required metadata
 4. Add a file, note checkmark for Add files
