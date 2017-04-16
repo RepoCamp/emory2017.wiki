@@ -3,10 +3,10 @@ This guide assumes you are staring with a template generated instance of Hyrax. 
 ## Goals:
 
 * Understand the way an item in Hyrax
-  * is displayed in the User Interface, 
-  * is represented in ruby 
-  * is stored in Fedora Commons
-  * is indexed in Solr
+  * is displayed in the **User Interface**, 
+  * is represented in the application **Code** 
+  * is stored in **Fedora** Commons
+  * is indexed in **Solr**
 
 ### Prerequisites 
 * Install and configure Hyrax with at least one work type
@@ -15,17 +15,36 @@ This guide assumes you are staring with a template generated instance of Hyrax. 
 
 ## Steps
 1. Inspect an empty repository  
-You rarely see this in the real world...  
-    **User Interface:** go to [http://localhost:3000](http://localhost:3000), click on the search icon  
-    *you should see a message like "No results found for your search"*  
-    **Rails console:** in a new window, `rails c`, then enter `Etd.count`, then `Collection.count`  
-    *both should return 0*  
-    **Fedora:** go to [http://localhost:8984/rest/](http://localhost:8984/rest/)  
-    *check the number of children*  
-    **Solr:** go to [http://localhost:8983/solr/#/hydra-development](http://localhost:8983/solr/#/hydra-development)  
-    *note the document counts under "Statistics"*
+You rarely see this in the real world...
+    * **User Interface:** go to [http://localhost:3000](http://localhost:3000), click on the search icon  
+        *you should see a message like "No results found for your search"*  
+    * **Rails console:** in a new window, `rails console`, then enter `Etd.count`, then `Collection.count`  
+        *both should return 0*  
+    * **Fedora:** go to [http://localhost:8984/rest/](http://localhost:8984/rest/)  
+        *check the number of children*  
+    * **Solr:** go to [http://localhost:8983/solr/#/hydra-development](http://localhost:8983/solr/#/hydra-development)  
+        *note the document counts under "Statistics"*
+1. Set up a user and create a work using the **User Interface**
+    1. Go to go to [http://localhost:3000](http://localhost:3000), click on the
+       [Login](http://localhost:3000/users/sign_in?locale=en) link in the upper right hand corner
+    1. If you haven't created a user yet, click the [Sign up](http://localhost:3000/users/sign_up?locale=en) 
+       link just below the login button
+    1. Enter your chosen e-mail and password
+    1. If you're not already there, click on the [Dashboard](http://localhost:3000/dashboard?locale=en)
+       link to go to your user dashboard
+    1. Click on the [Create Work](http://localhost:3000/concern/etds/new?locale=en) link
+       to add a new item to the repository  
+       *Notice the Requirements section in the* **SAVE WORK** *panel*
+    1. Fill out the fields marked with blue `required` labels  
+       *Notice the Requirements section in the* **SAVE WORK** *panel*
+    1. Click on the [Files](http://localhost:3000/concern/etds/new?locale=en#files) tab
+    1. Click on the **+ Add Files** button and select a file to upload  
+       *NOTE: there are sample files to use in your `tutorial/samples` folder*  
+       *Notice the Requirements section in the* **SAVE WORK** *panel*
+    1. Click the checkbox for the deposit agreement and click the **SAVE** button
+    1. Wait a second and take a look at your new ETD!
+   
 
-2. Go to Dashboard - create new work
 3. Add metadata - note checkmark for required metadata
 4. Add a file, note checkmark for Add files
 5. Set visibility, accept deposit agreement, don't save yet...
