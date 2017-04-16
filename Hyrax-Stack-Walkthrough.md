@@ -15,11 +15,15 @@ This guide assumes you are staring with a template generated instance of Hyrax. 
 
 ## Steps
 1. Inspect an empty repository  
-
-You rarely see this in the real world...
-    a. User Interface: go to [http://localhost:3000](http://localhost:3000), click on the search icon
-    b. Rails console: in a new window, `rails c`, then enter `Work.count`, then `Collection.count`
-    c. Fedora: go to http:
+You rarely see this in the real world...  
+    **User Interface:** go to [http://localhost:3000](http://localhost:3000), click on the search icon  
+    *you should see a message like "No results found for your search"*  
+    **Rails console:** in a new window, `rails c`, then enter `Etd.count`, then `Collection.count`  
+    *both should return 0*  
+    **Fedora:** go to [http://localhost:8984/rest/](http://localhost:8984/rest/)  
+    *check the number of children*  
+    **Solr:** go to [http://localhost:8983/solr/#/hydra-development](http://localhost:8983/solr/#/hydra-development)  
+    *note the document counts under "Statistics"*
 
 2. Go to Dashboard - create new work
 3. Add metadata - note checkmark for required metadata
