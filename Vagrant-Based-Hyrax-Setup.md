@@ -16,7 +16,7 @@ This guide walks you through the steps to set up a template generated instance o
 1. Start your VM using `vagrant up` and connect with `vagrant ssh`.
 1. Navigate to your working directory - for example
     ```
-    cd ~/projects
+    cd ~/home
     ```
 1. Generate a Hyrax application using the basic application template  
     ```
