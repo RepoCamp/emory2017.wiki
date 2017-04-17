@@ -34,9 +34,10 @@ This guide walks you through the steps to set up a template generated instance o
     ```
     rails generate hyrax:work ETD
     ```
-1. For the tutorials, set background jobs to run inline by editing `config/application.rb`
+1. For the tutorials, set background jobs to run inline by editing `config/application.rb` around line 11
     ```rails
     # after the line
+    #   class Application < Rails::Application
      
         config.active_job.queue_adapter = :inline
     ```
