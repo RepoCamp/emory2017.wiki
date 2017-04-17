@@ -58,11 +58,12 @@ This guide walks you through the steps to set up a template generated instance o
     cd home/hyrax-demo
     rails hydra:server
     ```
-    if this fails then try this
+    alternatively you can start services individually and send them to the background:
     ```
+    cd home/hyrax-demo
     solr_wrapper &
     fcrepo_wrapper &
-    rails s
+    rails s -b 0.0.0.0 &
     ```
     Leave this session running for the rest of the tutorial. Hold down Ctrl-C to stop the servers, 
     and type `exit` when you’re done with the terminal window.
