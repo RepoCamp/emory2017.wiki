@@ -58,6 +58,12 @@ This guide walks you through the steps to set up a template generated instance o
     cd home/hyrax-demo
     rails hydra:server
     ```
+    if this fails then try this
+    ```
+    solr_wrapper &
+    fcrepo_wrapper &
+    rails s
+    ```
     Leave this session running for the rest of the tutorial. Hold down Ctrl-C to stop the servers, 
     and type `exit` when you’re done with the terminal window.
 1. You can now use your primary terminal window for the remaining exercises.
@@ -83,6 +89,8 @@ This guide walks you through the steps to set up a template generated instance o
        a new ssh session where you can leave the servers running
     1. Change directory to the root of your rails application
     1. Type `rails hydra:server` to start Solr, Fedora, and the Web server
+
+
 
 * Restart solr if you get an error like "ERROR: Core 'hydra-development' already exists!"
     1. Type `rails solr:clean` to reset the Solr server configuration
