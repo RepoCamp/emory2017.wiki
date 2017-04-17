@@ -62,7 +62,7 @@ You rarely see this in the real world...
     * **Fedora:** First find the work using the rails console, the get a link to it using `e.uri`
     * **Solr:** go to [http://localhost:8983/solr/#/hydra-development](http://localhost:8983/solr/#/hydra-development)  
 
-**EXERCISES**
+## Exercises
 1. Add an optional field using the **User Interface**
     * Verify the change in the **Code**.  *HINT* use the ID in the url and use it to find the item using the console.  
     You might need to use the `.reload` method to refresh attributes in memory.
