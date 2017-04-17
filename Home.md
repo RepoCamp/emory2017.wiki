@@ -3,6 +3,7 @@ Welcome to the emory-camp wiki!
 ## Monday Morning
 
   * [Rails for Zombies](http://railsforzombies.org)
+  * [Virtual Machine Setup](Initial-Vagrant-Setup)
 
 ## Monday Afternoon
 
