@@ -55,7 +55,7 @@ This guide walks you through the steps to set up a template generated instance o
     ```
     then, in the new terminal session after you ssh
     ```
-    cd hyrax-demo
+    cd home/hyrax-demo
     rails hydra:server
     ```
     Leave this session running for the rest of the tutorial. Hold down Ctrl-C to stop the servers, 
