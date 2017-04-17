@@ -2,11 +2,11 @@ Welcome to the emory-camp wiki!
 
 ## Monday Morning
 
-  * Rails for Zombies
+  * [Rails for Zombies](http://railsforzombies.org)
 
 ## Monday Afternoon
 
-  * Install Hyrax
+  * [Set up a Hyrax based application](Vagrant-Based-Hyrax-Setup)
   * [Hyrax Stack Walkthrough](Hyrax-Stack-Walkthrough)
 
 ## Tuesday Morning
