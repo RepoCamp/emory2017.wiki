@@ -65,7 +65,7 @@ Again, we want to write our test first.
 
 Now that we have a custom presenter we have to tell our ETD class to use it.
 
-  1. Edit `app/controllers/hyrax/etd_controller.rb` and add the following line under the curation_concern_type assignment:
+  1. Edit `app/controllers/hyrax/etds_controller.rb` and add the following line under the curation_concern_type assignment:
   ```ruby
   self.show_presenter = EtdPresenter
   ```
