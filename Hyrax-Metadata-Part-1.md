@@ -47,7 +47,7 @@ Hydra software uses [rspec](http://rspec.info/) for testing. When we generated a
 5. Add [this `ci.rake` file](https://github.com/curationexperts/emory-camp/blob/test_suite_setup/lib/tasks/ci.rake) to `lib/tasks`
 6. Run `bundle exec rake ci`. You should see your test suite run. It will have one failing test.
 
-**Note:** You can see the outcome of these steps in [the test_suite_setup branch](https://github.com/curationexperts/emory-camp/tree/test_suite_setup).
+**Note:** You can see the outcome of these steps in [the test_suite_setup branch](https://github.com/curationexperts/emory-camp/commit/04eed5d47fcdc15797fed3d05a2c401ad77f77ae).
 
 **For discussion:**
 
