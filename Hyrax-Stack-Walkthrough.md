@@ -98,9 +98,9 @@ Also see: [https://github.com/no-reply/sufia-profile/blob/master/profile.md](htt
     * What does the collection look like now in **Solr**?
     * What does the etd look like in **Solr**?
 
-1. Look at FileSets and Files in the rails console
-    a. file_name
-    b. width, height, color_space, profile_name, size, mime_type, fits_version
-    c. content
-    d. show predicate mappings inherited from Hydra::Works::Characterization::ImageSchema
+1. Attach and image to an ETD using the UI.  Then look at FileSets (`#file_sets`) and Files (`#files`) in the rails console
+    1. Find the original file_name
+    1. Display the width, height, color_space, profile_name, size, mime_type, fits_version
+    1. Inspect the content
+    1. show predicate mappings inherited from Hydra::Works::Characterization::ImageSchema
     https://github.com/projecthydra/hydra-works/blob/master/lib/hydra/works/characterization/schema/image_schema.rb
