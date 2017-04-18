@@ -45,7 +45,7 @@ this case, the show behavior we want to override is coming from [the default wor
 
 Again, we want to write our test first.
 
-  1. Copy the sample etd_presenter_spec.rb to `spec/presenters/etd_presenter_spec.rb`. Note, our `degree` field has already been added to this file.
+  1. Copy the [sample etd_presenter_spec.rb](https://github.com/curationexperts/emory-camp/blob/master/spec/presenters/etd_presenter_spec.rb) to `spec/presenters/etd_presenter_spec.rb`. Note, our `degree` field has already been added to this file.
   2. Create the following in `app/presenters/etd_presenter.rb` as a starting point for our custom presenter class:
   ```ruby
     class EtdPresenter < Hyrax::WorkShowPresenter
