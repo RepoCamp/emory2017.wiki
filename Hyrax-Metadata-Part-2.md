@@ -24,10 +24,10 @@ In part one of this tutorial, we started by writing a feature spec for making a 
 
   1. Add your new metadata field to the show spec you just created. You'll need
   to add it in three places:
-    * 1: As a let statement, where you define the value: `let(:degree) { ['Bachelor of Arts with Honors'] }`
-    * 2: In the Etd.new block
-    * 3: In the expectations
-    * See this [diff on github](https://github.com/curationexperts/emory-camp/commit/5faee9ac54f3bee16c2b79e9b06898f20bf0eb80) for what it should look like when you're done.
+      1. As a let statement, where you define the value: `let(:degree) { ['Bachelor of Arts with Honors'] }`
+      1. In the Etd.new block
+      1. In the expectations  
+         See this [diff on github](https://github.com/curationexperts/emory-camp/commit/5faee9ac54f3bee16c2b79e9b06898f20bf0eb80) for what it should look like when you're done.
   2. Run your test suite again (`bundle exec rake ci`). It should fail with the
   message `Failure/Error: expect(page).to have_content etd.degree.first`.
 
