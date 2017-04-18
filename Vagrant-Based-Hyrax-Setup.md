@@ -91,10 +91,5 @@ This guide walks you through the steps to set up a template generated instance o
     1. Change directory to the root of your rails application
     1. Type `rails hydra:server` to start Solr, Fedora, and the Web server
 
-
-
 * Restart solr if you get an error like "ERROR: Core 'hydra-development' already exists!"
-    1. Type `rails solr:clean` to reset the Solr server configuration
-    1. Start a rails console session and enter `ActiveFedora::Base.reindex_everything` to resynchronize Solr & Fedora
-       *NOTE:* This is due to a [bug in solr_wrapper](https://github.com/cbeer/solr_wrapper/issues/92).
-       Once that bug is fixed, this work-around should no longer be necessary.
+    1. Enter `rails hydra:server` a second time and the error should clear itself.
